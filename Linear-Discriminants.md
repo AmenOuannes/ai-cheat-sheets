@@ -1,37 +1,37 @@
 # Discriminants linéaires (Semaine 5)
 
 ## 1. Concepts fondamentaux
-- **Modèle discriminatif** : Calcule directement la frontière $$h(x) = w^T x + w_0$$ sans estimer les densités $$P(x|C)$$ (principe de Vapnik).
+- **Modèle discriminatif** : Calcule directement la frontière $$h(x) = w^T x + w_0$$ sans estimer les densités $$P(x|C)$$.
 - **Géométrie** : Le vecteur $$w$$ définit l'orientation de l'hyperplan ; le biais $$w_0$$ définit sa position par rapport à l'origine.
 - **Distance d'un point à l'hyperplan** : $$d = \frac{|h(x)|}{\|w\|}$$.
 - **Règle de décision binaire** : Assigner la classe $$C_1$$ si $$h(x) \ge 0$$, sinon assigner $$C_2$$.
 
 ## 2. Algorithmes d'apprentissage linéaire
 - **Perceptron (Rosenblatt)** :
-  - Minimise l'erreur sur les données mal classées $$Y$$ : $$E_{percp} = -\sum_{x^t \in Y} r^t (w^T x^t + w_0)$$.
+  - Minimise l'erreur sur les données mal classées $$Y$$ : $$E = -\sum_{x^t \in Y} r^t (w^T x^t + w_0)$$.
   - Mise à jour : $$w \leftarrow w + \eta \sum r^t x^t$$ et $$w_0 \leftarrow w_0 + \eta \sum r^t$$.
-  - Propriété : Converge si les données sont linéairement séparables ; boucle indéfiniment sinon.
+  - Propriété : Converge si les données sont linéairement séparables dans $$\mathbb{R}^D$$ ; oscille sinon.
 - **Moindres carrés (MSE)** :
-  - Minimise $$E_{quad} = \frac{1}{2}\sum (r^t - (w^T x^t + w_0))^2$$ avec $$r^t \in \{-1, +1\}$$.
-  - Défaut : Très sensible aux données éloignées de l'hyperplan (pénalise les points même bien classés).
+  - Minimise $$E = \frac{1}{2}\sum (r^t - (w^T x^t + w_0))^2$$ avec $$r^t \in \{-1, +1\}$$.
+  - Défaut : Forte sensibilité aux points aberrants bien classés mais éloignés de l'hyperplan.
 - **Régression logistique** :
-  - Modélise $$P(C_1|x) = \sigma(w^T x + w_0) = \frac{1}{1 + \exp(-(w^T x + w_0))}$$.
-  - Minimise l'entropie croisée (négatif de la log-vraisemblance Bernoulli).
+  - Modélise la probabilité $$P(C_1|x) = \sigma(w^T x + w_0) = \frac{1}{1 + \exp(-(w^T x + w_0))}$$.
+  - Minimise l'entropie croisée issue de la log-vraisemblance.
   - Dérivée de la sigmoïde : $$\sigma'(a) = \sigma(a)(1 - \sigma(a))$$.
 
-## 3. Régularisation et entraînement
-- **Ridge (L2)** : Ajoute la pénalité $$\lambda \sum w_i^2$$ (réduit l'amplitude des poids, limite le surapprentissage).
-- **Lasso (L1)** : Ajoute la pénalité $$\lambda \sum |w_i|$$ (annule certains poids, effectue une sélection de variables).
-- **SGD (Descente de gradient stochastique)** : Met à jour les poids point par point avec un taux d'apprentissage décroissant $$\eta_l = 1/l$$.
-- **Centrage/Réduction** : Requis avant d'appliquer une régularisation L1 ou L2.
+## 3. Régularisation et optimisation
+- **Régression Ridge** : Ajoute une pénalité L2 : $$\lambda \sum_{i=1}^D w_i^2$$ pour limiter la norme des poids.
+- **Régression Lasso** : Ajoute une pénalité L1 : $$\lambda \sum_{i=1}^D |w_i|$$ pour annuler des composantes (parcimonie).
+- **Descente de gradient stochastique (SGD)** : Mise à jour par point unique avec taux décroissant $$\eta_l = \frac{1}{l}$$.
+- **Normalisation préalable** : Centrage et réduction requis dans $$\mathbb{R}^D$$ avant toute pénalisation L1 ou L2.
 
-## 4. Multi-classes et non-linéarité
-- **Un contre tous (One-vs-Rest)** : Entraîne $$K$$ classifieurs ; conserve le score maximal $$\operatorname{argmax}_i h_i(x)$$ ; peut générer des zones ambiguës.
-- **Un contre un (One-vs-One)** : Entraîne $$\frac{K(K-1)}{2}$$ classifieurs par paires ; décision par vote majoritaire.
-- **Fonctions de base $$\phi(x)$$** : Projette les données $$\mathbb{R}^D \to \mathbb{R}^K$$ pour rendre un problème séparable linéairement (ex. : résolution du XOR en 3D).
+## 4. Multi-classes et transformation d'espace
+- **Un contre tous (One-vs-Rest)** : Entraîne $$K$$ modèles binaires ; sélectionne $$\arg\max_i h_i(x)$$.
+- **Un contre un (One-vs-One)** : Entraîne $$\frac{K(K-1)}{2}$$ séparateurs par paires ; vote majoritaire.
+- **Fonctions de base** : Projection non linéaire $$\phi : \mathbb{R}^D \to \mathbb{R}^K$$ pour rendre les données séparables (ex. XOR dans $$\mathbb{R}^3$$).
 
 ## 5. Classes Scikit-Learn
-- `LinearDiscriminantAnalysis` : Approche paramétrique avec matrice de covariance partagée.
-- `LogisticRegression` : Classification probabiliste par entropie croisée.
-- `SGDClassifier` : Optimisation à grande échelle en ligne.
-- `RidgeClassifier` / `Lasso` : Modèles avec contraintes L2 ou L1.
+- `LinearDiscriminantAnalysis` : Modèle paramétrique avec matrice de covariance partagée.
+- `LogisticRegression` : Modèle probabiliste pour estimer les probabilités a posteriori.
+- `SGDClassifier` : Optimisation linéaire pour grands jeux de données.
+- `RidgeClassifier` / `Lasso` : Classifieurs avec pénalités régularisatrices.
