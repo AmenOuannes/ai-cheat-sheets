@@ -130,15 +130,34 @@ $$
 
   L’espace de projection du noyau gaussien est de dimension infinie.
 
-- **Matrice de Gram** : Matrice carrée, symétrique et semi-définie positive.
+- **Matrice de Gram**
 
-$$
-G \in \mathbb{R}^{N \times N}
-$$
+contient les similarités entre chaque paire de données.
+
+Pour \(N\) données, elle contient \(N\) lignes et \(N\) colonnes. Chaque valeur \(G_{ts}\) mesure la similarité entre les données \(x^t\) et \(x^s\).
 
 $$
 G_{ts} = K(x^t, x^s)
 $$
+
+Avec un noyau linéaire, la similarité est le produit scalaire :
+
+$$
+G_{ts} = (x^t)^T x^s
+$$
+
+**Exemple :** avec trois données, la matrice contient leurs similarités par paire :
+
+$$
+G =
+\begin{bmatrix}
+K(x^1,x^1) & K(x^1,x^2) & K(x^1,x^3) \\
+K(x^2,x^1) & K(x^2,x^2) & K(x^2,x^3) \\
+K(x^3,x^1) & K(x^3,x^2) & K(x^3,x^3)
+\end{bmatrix}
+$$
+
+Dans un SVM à noyau, cette matrice permet de calculer les similarités **sans créer explicitement les nouvelles caractéristiques** dans l’espace projeté.
 
 ## 5. Classes Scikit-Learn
 
