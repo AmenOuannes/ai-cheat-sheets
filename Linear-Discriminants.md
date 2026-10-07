@@ -174,8 +174,9 @@ Un point éloigné peut donc modifier fortement l’ajustement, même s’il est
 - **MSE** : erreur quadratique moyenne, une fonction de perte.
 
 $$
-\operatorname{MSE} = \frac{1}{N}\sum_{t=1}^{N}(r^t-h(x^t))^2
+MSE = \frac{1}{N}\sum_{t=1}^{N}(r^t-h(x^t))^2
 $$
+
 
 **Mot-clé du quiz :** carrés des erreurs et sensibilité aux valeurs aberrantes.
 
