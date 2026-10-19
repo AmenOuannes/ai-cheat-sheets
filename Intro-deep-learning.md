@@ -1,4 +1,4 @@
-# Apprentissage profond — résumé scientifique
+# Apprentissage profond
 
 ## 1. Apprentissage de représentations
 
