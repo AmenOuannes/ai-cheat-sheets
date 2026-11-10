@@ -8,15 +8,15 @@ Une convolution combine deux fonctions. En traitement d’images, elle permet d�
 
 Forme continue :
 
-$$
+```math
 (f * g)(x)=\int_{-\infty}^{\infty}f(x-t)g(t)\,dt
-$$
+```
 
 Forme discrète :
 
-$$
+```math
 (f * g)(x)=\sum_{t=-\infty}^{\infty}f(x-t)g(t)
-$$
+```
 
 **Intuition :** on déplace le noyau sur les données. À chaque position, on multiplie les valeurs qui se superposent, puis on additionne les résultats.
 
@@ -28,15 +28,15 @@ Pour une image, le même principe s’applique dans **deux dimensions**. La vale
 
 Une impulsion de Dirac décalée permet de représenter une observation située en $u$. Sa convolution avec une fonction décale cette fonction :
 
-$$
+```math
 f(x)*\delta(x-u)=f(x-u)
-$$
+```
 
 En estimation de densité à noyau, on place une copie du noyau $K$ sur chaque observation $x_t$, puis on additionne ces copies :
 
-$$
+```math
 \hat p(x)=\frac{1}{Nh}\sum_{t=1}^{N}K\left(\frac{x-x_t}{h}\right)
-$$
+```
 
 - $N$ : nombre d’observations.
 - $h$ : largeur du noyau. Elle contrôle le lissage.
@@ -57,7 +57,7 @@ Les valeurs d’un noyau déterminent son effet :
 
 Exemples de noyaux :
 
-$$
+```math
 K_{\text{flou}}=\frac{1}{16}
 \begin{bmatrix}
 1&2&1\\
@@ -71,7 +71,7 @@ K_{\text{contours}}=
 -1&8&-1\\
 -1&-1&-1
 \end{bmatrix}
-$$
+```
 
 ![Effets de plusieurs filtres — diapositive 5](assets/semaine-10/05.png)
 
@@ -79,7 +79,7 @@ $$
 
 Sobel détecte les **arêtes** en estimant les variations d’intensité dans deux directions. Le cours présente deux convolutions :
 
-$$
+```math
 G_x=
 \begin{bmatrix}
 1&0&-1\\
@@ -93,13 +93,13 @@ G_y=
 0&0&0\\
 -1&-2&-1
 \end{bmatrix}*A
-$$
+```
 
 On combine ensuite leurs résultats :
 
-$$
+```math
 G=\sqrt{G_x^2+G_y^2}
-$$
+```
 
 Une valeur élevée de $G$ indique un changement local marqué, donc une arête probable. Le signe des noyaux dépend de la convention choisie; leur rôle est de mesurer les variations dans deux directions perpendiculaires.
 
@@ -142,13 +142,13 @@ Deux formes de pooling :
 
 À mesure que les couches s’enchaînent, le réseau peut combiner des caractéristiques simples pour former des caractéristiques complexes :
 
-$$
+```math
 \text{bords et textures}
 \;\longrightarrow\;
 \text{formes et parties}
 \;\longrightarrow\;
 \text{objets ou catégories}
-$$
+```
 
 ![Composition de caractéristiques — diapositive 9](assets/semaine-10/09.png)
 
@@ -192,9 +192,9 @@ VGG mise sur une architecture **plus profonde et régulière** :
 
 ResNet introduit les **connexions résiduelles** (*skip connections*). Un bloc apprend une transformation $F(x)$, puis ajoute directement son entrée :
 
-$$
+```math
 y=F(x)+x
-$$
+```
 
 Ainsi, le signal peut emprunter un chemin direct à travers le bloc.
 
@@ -215,9 +215,9 @@ Dans un **bloc dense**, chaque couche reçoit les sorties de **toutes les couche
 
 Le cours donne, pour $L$ couches, un nombre de connexions directes de :
 
-$$
+```math
 \frac{L(L+1)}{2}
-$$
+```
 
 En pratique, l’architecture comporte des **blocs denses** séparés par des opérations de convolution et de pooling. Chaque couche du bloc peut rester relativement étroite.
 
@@ -240,9 +240,9 @@ EfficientNet cherche un bon compromis entre **performance** et **ressources de c
 
 Le facteur $\phi$ règle l’augmentation globale. Les valeurs de $\alpha$, $\beta$ et $\gamma$ sont choisies expérimentalement. Le cours donne la contrainte approximative :
 
-$$
+```math
 \alpha\beta^2\gamma^2\approx 2
-$$
+```
 
 **Pourquoi ajuster les trois ensemble ?** Une image plus détaillée peut nécessiter un réseau assez large et profond pour exploiter ces détails.
 
@@ -285,9 +285,9 @@ Le réseau a été proposé pour l’**imagerie biomédicale** et est **pleineme
 
 Une méthode consiste à choisir une sortie désirée et à **modifier l’entrée** $x$ pour que le réseau la produise. Les poids du réseau $\theta$ restent fixes :
 
-$$
+```math
 \Delta x=-\eta\frac{\partial E(x\mid\theta)}{\partial x}
-$$
+```
 
 - $E$ : erreur liée à l’objectif.
 - $\eta$ : taille du pas.
@@ -342,9 +342,9 @@ Un réseau *feedforward* traite une entrée sans conserver directement l’état
 
 Schéma conceptuel :
 
-$$
+```math
 (x_t,h_{t-1})\longrightarrow h_t\longrightarrow o_t
-$$
+```
 
 - $x_t$ : entrée au temps $t$.
 - $h_{t-1}$ : état venant du temps précédent.
@@ -401,9 +401,9 @@ Les calculs d’attention peuvent être effectués en parallèle, ce qui facilit
 
 Pour du texte, l’entrée combine :
 
-$$
+```math
 \text{représentation du mot}+\text{information sur sa position}
-$$
+```
 
 L’information de position est nécessaire parce que le mécanisme d’attention, à lui seul, n’indique pas l’ordre des mots.
 
@@ -425,9 +425,9 @@ L’architecture comporte aussi des opérations de normalisation et des couches 
 
 Le mécanisme d’attention utilise trois représentations obtenues à partir des données $X$ :
 
-$$
+```math
 Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V
-$$
+```
 
 - **Requête $Q$ :** information recherchée par un élément.
 - **Clé $K$ :** information utilisée pour établir la pertinence d’un autre élément.
@@ -435,11 +435,11 @@ $$
 
 La formule du cours est :
 
-$$
+```math
 \operatorname{Attention}(Q,K,V)
 =
 \operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
-$$
+```
 
 **Lecture de la formule :**
 
@@ -503,9 +503,9 @@ Un modèle de diffusion apprend à générer des données en reliant **image net
 
 **Diffusion avant :** on ajoute progressivement du bruit à une image :
 
-$$
+```math
 x_0\longrightarrow x_1\longrightarrow\cdots\longrightarrow x_T
-$$
+```
 
 - $x_0$ : image de départ.
 - $x_T$ : état devenu essentiellement du bruit.
@@ -516,9 +516,9 @@ $$
 
 **Diffusion arrière :** un réseau apprend à retirer progressivement le bruit :
 
-$$
+```math
 x_T\longrightarrow x_{T-1}\longrightarrow\cdots\longrightarrow x_0
-$$
+```
 
 Une fois ce mécanisme appris, on peut partir d’un **nouvel échantillon de bruit** pour générer une nouvelle image.
 

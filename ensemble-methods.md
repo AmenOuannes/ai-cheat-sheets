@@ -7,11 +7,11 @@
 
 Une **méthode par ensemble** combine plusieurs modèles de base pour produire une décision finale.
 
-$$
+```math
 \bar h(x\mid\Phi)
 =
 f\bigl(h_1(x),h_2(x),\ldots,h_L(x)\mid\Phi\bigr)
-$$
+```
 
 - $x$ : donnée à traiter.
 - $h_j$ : modèle de base $j$.
@@ -47,12 +47,12 @@ Supposons que chaque membre d’un jury prend une décision binaire correcte ave
 
 Pour un nombre impair $L$ de votants, la probabilité d’une majorité correcte est :
 
-$$
+```math
 P(\text{majorité correcte})
 =
 \sum_{k=(L+1)/2}^{L}
 \binom{L}{k}p^k(1-p)^{L-k}
-$$
+```
 
 **Lien avec l’apprentissage automatique :** il ne suffit pas d’ajouter des modèles. Les modèles doivent être assez fiables **et** ne pas répéter systématiquement les mêmes erreurs.
 
@@ -73,19 +73,19 @@ En **vote simple**, chaque classifieur propose une classe. On retient la classe 
 
 En **vote pondéré**, chaque modèle reçoit un poids $w_j$ :
 
-$$
+```math
 \bar h(x)=\sum_{j=1}^{L}w_jh_j(x),
 \qquad
 w_j\geq 0,
 \qquad
 \sum_{j=1}^{L}w_j=1
-$$
+```
 
 Pour un vote simple :
 
-$$
+```math
 w_j=\frac{1}{L}
-$$
+```
 
 Un poids plus élevé peut exprimer une plus grande confiance dans un modèle.
 
@@ -100,11 +100,11 @@ Un poids plus élevé peut exprimer une plus grande confiance dans un modèle.
 
 Le cours présente une combinaison des probabilités de classe produites par différents modèles :
 
-$$
+```math
 P(C_i\mid x)
 =
 \sum_j P(C_i\mid x,M_j)P(M_j)
-$$
+```
 
 - $M_j$ : modèle $j$.
 - $P(C_i\mid x,M_j)$ : probabilité de la classe $C_i$ selon ce modèle.
@@ -118,25 +118,25 @@ Si tous les modèles ont le même poids, $P(M_j)=1/L$, on obtient une **moyenne 
 
 Pour des sorties $h_j$ indépendantes, de même espérance et de même variance :
 
-$$
+```math
 \bar h=\frac{1}{L}\sum_{j=1}^{L}h_j
-$$
+```
 
 On obtient :
 
-$$
+```math
 \mathbb E[\bar h]=\mathbb E[h_j]
 \qquad\text{et}\qquad
 \operatorname{Var}(\bar h)
 =
 \frac{\operatorname{Var}(h_j)}{L}
-$$
+```
 
 **Lecture :** si les hypothèses sont respectées, augmenter $L$ réduit la variance de la **sortie moyenne** sans changer son espérance.
 
 Pour des modèles qui ne sont pas indépendants :
 
-$$
+```math
 \operatorname{Var}(\bar h)
 =
 \frac{1}{L^2}
@@ -145,7 +145,7 @@ $$
 +
 2\sum_{j<i}\operatorname{Cov}(h_j,h_i)
 \right]
-$$
+```
 
 La **covariance** mesure ici à quel point les sorties varient ensemble.
 
@@ -174,7 +174,7 @@ On combine les réponses des classifieurs pour choisir la classe dont le code co
 
 Avec quatre classes et quatre classifieurs, chaque classifieur distingue **une classe de toutes les autres** :
 
-$$
+```math
 W=
 \begin{bmatrix}
 +1&-1&-1&-1\\
@@ -182,7 +182,7 @@ W=
 -1&-1&+1&-1\\
 -1&-1&-1&+1
 \end{bmatrix}
-$$
+```
 
 Cette représentation est simple. Toutefois, les codes de deux classes ne diffèrent qu’à **deux positions**. Une seule réponse erronée peut donc créer une ambiguïté.
 
@@ -194,9 +194,9 @@ Une autre approche entraîne un classifieur pour **chaque paire de classes**.
 
 Le nombre de classifieurs est :
 
-$$
+```math
 L=\frac{K(K-1)}{2}
-$$
+```
 
 Pour $K=4$, il faut $L=6$ classifieurs.
 
@@ -212,17 +212,17 @@ Les CCE attribuent à chaque classe un code binaire **assez différent** des cod
 
 La **distance de Hamming** entre deux codes est le nombre de positions où ils diffèrent. Si la distance minimale entre tous les codes est $d$, un décodage par le code le plus proche peut corriger jusqu’à :
 
-$$
+```math
 \left\lfloor\frac{d-1}{2}\right\rfloor
-$$
+```
 
 erreurs de classifieurs binaires.
 
 **Exemple du cours :** $K=4$, $L=9$ et distance minimale $d=5$. On peut alors corriger jusqu’à :
 
-$$
+```math
 \left\lfloor\frac{5-1}{2}\right\rfloor=2
-$$
+```
 
 erreurs.
 
@@ -331,11 +331,11 @@ En classification binaire, un **weak learner** doit obtenir une erreur pondéré
 
 Une **souche de décision** (*decision stump*) est un weak learner courant. Elle teste une seule variable avec un seul seuil :
 
-$$
+```math
 h(x\mid\theta,\upsilon,\gamma)
 =
 \operatorname{sgn}\bigl(\theta(x_\gamma-\upsilon)\bigr)
-$$
+```
 
 - $\gamma$ : variable testée.
 - $\upsilon$ : seuil.
@@ -349,65 +349,65 @@ Soit $p_j^t$ le poids de l’exemple $t$ à l’itération $j$.
 
 **Initialisation :**
 
-$$
+```math
 p_1^t=\frac{1}{N}
-$$
+```
 
 **Erreur pondérée du classifieur $h_j$ :**
 
-$$
+```math
 \epsilon_j
 =
 \sum_{t=1}^{N}
 p_j^t\,
 \mathbf 1\bigl[h_j(x^t)\neq r^t\bigr]
-$$
+```
 
 Si $\epsilon_j>0,5$, la version présentée dans le cours arrête la construction de l’ensemble.
 
 On calcule ensuite :
 
-$$
+```math
 \beta_j=\frac{\epsilon_j}{1-\epsilon_j}
-$$
+```
 
 Avant normalisation, les nouveaux poids sont :
 
-$$
+```math
 q_j^t=
 \begin{cases}
 \beta_jp_j^t,&\text{si }h_j(x^t)=r^t,\\
 p_j^t,&\text{sinon.}
 \end{cases}
-$$
+```
 
 Puis :
 
-$$
+```math
 p_{j+1}^t
 =
 \frac{q_j^t}{\sum_s q_j^s}
-$$
+```
 
 Si $\epsilon_j<0,5$, alors $\beta_j<1$. Le poids d’un exemple **bien classé** baisse donc par rapport à celui d’un exemple **mal classé**.
 
 Chaque classifieur reçoit dans le vote final le poids :
 
-$$
+```math
 \alpha_j
 =
 \log\left(\frac{1}{\beta_j}\right)
 =
 \log\left(\frac{1-\epsilon_j}{\epsilon_j}\right)
-$$
+```
 
 Plus son erreur pondérée est faible, plus son vote compte.
 
 **Pour des sorties binaires $h_j(x)\in\{-1,+1\}$**, le cours écrit un score de la forme :
 
-$$
+```math
 \bar h(x)=\sum_{j=1}^{L}\alpha_jh_j(x)
-$$
+```
 
 La classe prédite est alors obtenue à partir du **signe** du score. Selon la convention utilisée, certaines présentations d’AdaBoost incluent un facteur $1/2$ dans $\alpha_j$; cela ne change pas le signe du vote final si tous les poids reçoivent le même facteur.
 
@@ -443,9 +443,9 @@ AdaBoost accorde plus d’importance aux exemples difficiles et peut augmenter l
 
 Le **gradient boosting** construit un modèle $F_j$ en ajoutant un nouveau modèle $h_j$ à chaque étape :
 
-$$
+```math
 F_j(x)=F_{j-1}(x)+\gamma_jh_j(x)
-$$
+```
 
 - $F_{j-1}$ : prédiction de l’ensemble avant l’étape $j$.
 - $h_j$ : nouveau modèle entraîné pour améliorer cette prédiction.
@@ -457,26 +457,26 @@ Le processus est **séquentiel** : le prochain modèle dépend des erreurs de l�
 
 En régression, considérons la perte :
 
-$$
+```math
 E=
 \frac{1}{2}
 \sum_{i=1}^{N}
 \bigl(r_i-F(x_i)\bigr)^2
-$$
+```
 
 Le **gradient négatif** de la perte par rapport à la prédiction sur l’exemple $i$ est :
 
-$$
+```math
 -\frac{\partial E}{\partial F(x_i)}
 =
 r_i-F(x_i)
-$$
+```
 
 C’est le **résidu** :
 
-$$
+```math
 \epsilon_i=r_i-F(x_i)
-$$
+```
 
 **Conséquence :** avec l’erreur quadratique, le nouveau modèle cherche à prédire ce qui manque encore à l’ensemble. Le résultat ajouté sert de **correction**.
 
@@ -486,7 +486,7 @@ $$
 
 Pour une autre fonction de perte $\mathcal L$, le résidu ordinaire $r_i-F(x_i)$ n’est pas toujours la bonne direction. On utilise alors le **pseudo-résidu** :
 
-$$
+```math
 \epsilon_{j,i}
 =
 -
@@ -494,7 +494,7 @@ $$
 \frac{\partial\mathcal L(r_i,F(x_i))}
 {\partial F(x_i)}
 \right|_{F=F_{j-1}}
-$$
+```
 
 Il indique comment modifier la prédiction actuelle pour réduire la perte sur l’exemple $i$.
 
@@ -512,12 +512,12 @@ Il indique comment modifier la prédiction actuelle pour réduire la perte sur l
 
 Un arbre divise l’espace en régions $R_{\ell,j}$, associées à ses feuilles. On peut représenter sa sortie ainsi :
 
-$$
+```math
 h_j(x)
 =
 \sum_{\ell=1}^{J_j}
 b_{\ell,j}\mathbf 1_{R_{\ell,j}}(x)
-$$
+```
 
 - $J_j$ : nombre de feuilles.
 - $b_{\ell,j}$ : valeur prédite dans la région $\ell$.
@@ -525,14 +525,14 @@ $$
 
 Plutôt que d’utiliser un seul poids $\gamma_j$ pour tout l’arbre, on peut choisir une **correction propre à chaque feuille** :
 
-$$
+```math
 F_j(x)
 =
 F_{j-1}(x)
 +
 \sum_{\ell=1}^{J_j}
 \gamma_{\ell,j}\mathbf 1_{R_{\ell,j}}(x)
-$$
+```
 
 La taille de la correction peut ainsi varier selon la région de l’espace d’entrée.
 
@@ -562,11 +562,11 @@ Le cours présente deux variantes du gradient boosting d’arbres :
 
 Un **mélange d’experts** réunit des modèles spécialisés. Une fonction de routage, aussi appelée *gating*, choisit l’importance de chaque expert **pour l’entrée courante** :
 
-$$
+```math
 \bar h(x)
 =
 \sum_{j=1}^{L}w_j(x)h_j(x)
-$$
+```
 
 **Différence avec un vote pondéré fixe :** ici, $w_j(x)$ dépend de $x$. Un expert peut recevoir beaucoup de poids pour certains exemples et peu pour d’autres.
 
