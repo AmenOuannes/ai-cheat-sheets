@@ -127,9 +127,9 @@ On obtient :
 ```math
 \mathbb E[\bar h]=\mathbb E[h_j]
 \qquad\text{et}\qquad
-\operatorname{Var}(\bar h)
+\mathrm{Var}(\bar h)
 =
-\frac{\operatorname{Var}(h_j)}{L}
+\frac{\mathrm{Var}(h_j)}{L}
 ```
 
 **Lecture :** si les hypothèses sont respectées, augmenter $L$ réduit la variance de la **sortie moyenne** sans changer son espérance.
@@ -137,13 +137,13 @@ On obtient :
 Pour des modèles qui ne sont pas indépendants :
 
 ```math
-\operatorname{Var}(\bar h)
+\mathrm{Var}(\bar h)
 =
 \frac{1}{L^2}
 \left[
-\sum_j\operatorname{Var}(h_j)
+\sum_j\mathrm{Var}(h_j)
 +
-2\sum_{j<i}\operatorname{Cov}(h_j,h_i)
+2\sum_{j<i}\mathrm{Cov}(h_j,h_i)
 \right]
 ```
 
@@ -334,7 +334,7 @@ Une **souche de décision** (*decision stump*) est un weak learner courant. Elle
 ```math
 h(x\mid\theta,\upsilon,\gamma)
 =
-\operatorname{sgn}\bigl(\theta(x_\gamma-\upsilon)\bigr)
+\mathrm{sgn}\bigl(\theta(x_\gamma-\upsilon)\bigr)
 ```
 
 - $\gamma$ : variable testée.

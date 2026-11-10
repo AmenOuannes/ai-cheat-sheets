@@ -436,9 +436,9 @@ Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V
 La formule du cours est :
 
 ```math
-\operatorname{Attention}(Q,K,V)
+\mathrm{Attention}(Q,K,V)
 =
-\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+\mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
 ```
 
 **Lecture de la formule :**
