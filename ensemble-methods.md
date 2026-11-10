@@ -137,14 +137,7 @@ On obtient :
 Pour des modèles qui ne sont pas indépendants :
 
 ```math
-\mathrm{Var}(\bar h)
-=
-\frac{1}{L^2}
-\left[
-\sum_j\mathrm{Var}(h_j)
-+
-2\sum_{j<i}\mathrm{Cov}(h_j,h_i)
-\right]
+\mathrm{Var}(\bar h)=\frac{1}{L^2}\sum_j\mathrm{Var}(h_j)+\frac{2}{L^2}\sum_{j<i}\mathrm{Cov}(h_j,h_i)
 ```
 
 La **covariance** mesure ici à quel point les sorties varient ensemble.
