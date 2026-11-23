@@ -121,7 +121,7 @@ z=W^\top(x-\mu).
 Soit $\Sigma$ la matrice de covariance. La variance des données projetées sur un vecteur unitaire $w$ est :
 
 ```math
-\operatorname{Var}(w^\top x)=w^\top\Sigma w.
+\mathrm{Var}(w^\top x)=w^\top\Sigma w.
 ```
 
 On cherche le vecteur $w$ qui maximise cette variance sous la contrainte $w^\top w=1$. Avec un multiplicateur de Lagrange $\alpha$ :
@@ -141,7 +141,7 @@ C’est l’équation d’un **vecteur propre**. Sa **valeur propre** $\alpha$ e
 Comme la matrice de covariance est symétrique, on peut choisir des vecteurs propres orthonormaux. Dans cette nouvelle base, les composantes sont décorrélées :
 
 ```math
-W^\top\Sigma W=\operatorname{diag}(\lambda_1,\ldots,\lambda_K).
+W^\top\Sigma W=\mathrm{diag}(\lambda_1,\ldots,\lambda_K).
 ```
 
 ![Directions principales et variances associées](assets/semaine-12/28.png)
@@ -194,7 +194,7 @@ z=\Sigma^{-1/2}(x-\mu)
 Si la matrice de covariance est inversible, alors :
 
 ```math
-\operatorname{Cov}(z)=I.
+\mathrm{Cov}(z)=I.
 ```
 
 Chaque valeur propre est mise à l’échelle par $1/\sqrt{\lambda_i}$. **Une valeur propre nulle empêche cette division** : il faut retirer cette direction ou régulariser le calcul.
