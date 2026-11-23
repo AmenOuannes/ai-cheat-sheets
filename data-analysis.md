@@ -1,4 +1,4 @@
-# Semaine 12 — Prétraitement et analyse de données
+# Prétraitement et analyse de données
 
 **À retenir :** préparer les données, réduire le nombre de variables et choisir une représentation adaptée au problème. Le cours présente ensuite l’ACP, le blanchiment et des méthodes de réduction non linéaire.
 
