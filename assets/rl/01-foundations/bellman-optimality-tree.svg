@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Arbre de mise à jour de Bellman optimal</title>
+  <rect width="700" height="420" fill="#fff"/>
+  <g stroke="#333" stroke-width="1.5" fill="none">
+    <line x1="350" y1="62" x2="190" y2="150"/><line x1="350" y1="62" x2="510" y2="150"/>
+    <line x1="190" y1="170" x2="110" y2="270"/><line x1="190" y1="170" x2="270" y2="270"/>
+    <line x1="510" y1="170" x2="430" y2="270"/><line x1="510" y1="170" x2="590" y2="270"/>
+  </g>
+  <circle cx="350" cy="45" r="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="350" y="50" text-anchor="middle" font-weight="bold">s</text>
+  <circle cx="190" cy="160" r="9" fill="#333"/><circle cx="510" cy="160" r="9" fill="#333"/>
+  <text x="165" y="125" text-anchor="end">a₁</text><text x="535" y="125">a₂</text>
+  <path d="M290,94 Q350,130 410,94" fill="none" stroke="#b91c1c" stroke-width="2"/>
+  <text x="350" y="150" text-anchor="middle" fill="#b91c1c" font-weight="bold">max sur les actions</text>
+  <g fill="#dcfce7" stroke="#15803d" stroke-width="2">
+    <circle cx="110" cy="290" r="20"/><circle cx="270" cy="290" r="20"/>
+    <circle cx="430" cy="290" r="20"/><circle cx="590" cy="290" r="20"/>
+  </g>
+  <g text-anchor="middle" font-weight="bold">
+    <text x="110" y="295">s'₁</text><text x="270" y="295">s'₂</text>
+    <text x="430" y="295">s'₃</text><text x="590" y="295">s'₄</text>
+  </g>
+  <g text-anchor="middle" font-size="13" fill="#444">
+    <text x="115" y="225" text-anchor="end">p(s'₁ | s, a₁)</text>
+    <text x="268" y="225" text-anchor="start">p(s'₂ | s, a₁)</text>
+    <text x="435" y="225" text-anchor="end">p(s'₃ | s, a₂)</text>
+    <text x="588" y="225" text-anchor="start">p(s'₄ | s, a₂)</text>
+  </g>
+  <g text-anchor="middle" font-size="13">
+    <text x="110" y="335">r + γ V*(s'₁)</text><text x="270" y="335">r + γ V*(s'₂)</text>
+    <text x="430" y="335">r + γ V*(s'₃)</text><text x="590" y="335">r + γ V*(s'₄)</text>
+  </g>
+  <text x="350" y="388" text-anchor="middle" font-size="15">V*(s) = max<tspan baseline-shift="sub" font-size="11">a</tspan> Σ<tspan baseline-shift="sub" font-size="11">s'</tspan> p(s' | s, a) [ r + γ V*(s') ]</text>
+  <text x="350" y="410" text-anchor="middle" font-size="12" fill="#555">Cercle plein : paire état-action. Arc : maximum sur les actions. Branches du bas : moyenne pondérée par le modèle.</text>
+</svg>

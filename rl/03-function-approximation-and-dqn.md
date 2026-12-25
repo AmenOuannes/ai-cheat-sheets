@@ -174,6 +174,8 @@ Pour chaque pas t de chaque trajectoire :
     7. si t est un multiple de N : θ_target ← θ
 ```
 
+![Flux de données de DQN](../assets/rl/03-function-approximation-and-dqn/dqn-architecture.svg)
+
 **Note :** la source écrit $\max_{\mathbf{a}'\in\mathcal{A}(\mathbf{s}_t)}$ à l'étape 4. Ce résumé écrit $\mathcal{A}(\mathbf{s}')$, car on maximise sur les actions de l'**état suivant**.
 
 | Avantages | Inconvénients |
@@ -217,6 +219,8 @@ y=r(\mathbf{s},\mathbf{a},\mathbf{s}')+\gamma\,\widehat Q^\pi_{\theta_{\text{tar
 |---|---|
 | $y=r+\gamma\max_{\mathbf{a}'}Q_{\text{target}}(\mathbf{s}',\mathbf{a}')$ | $y=r+\gamma\,Q_{\text{target}}\bigl(\mathbf{s}',\arg\max_{\mathbf{a}'}Q_\theta(\mathbf{s}',\mathbf{a}')\bigr)$ |
 | Sélection **et** évaluation par le même réseau | Sélection et évaluation **séparées** |
+
+![Cible de DQN et cible de Double DQN](../assets/rl/03-function-approximation-and-dqn/dqn-vs-double-dqn.svg)
 
 **Avantages :** amélioration efficace, simple à implémenter, sans effet négatif signalé.
 

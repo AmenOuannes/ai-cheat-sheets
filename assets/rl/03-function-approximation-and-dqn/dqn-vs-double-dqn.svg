@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Cible de DQN et cible de Double DQN</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" fill="#fff"/>
+  <g font-weight="bold" font-size="16" text-anchor="middle">
+    <text x="190" y="28">DQN</text><text x="570" y="28">Double DQN</text>
+  </g>
+  <line x1="380" y1="45" x2="380" y2="300" stroke="#bbb" stroke-dasharray="4 4"/>
+
+  <!-- DQN -->
+  <rect x="100" y="60" width="180" height="55" rx="10" fill="#e5e7eb" stroke="#4b5563" stroke-width="2"/>
+  <text x="190" y="85" text-anchor="middle" font-weight="bold">Réseau cible</text>
+  <text x="190" y="104" text-anchor="middle" font-size="12">choisit ET évalue</text>
+  <path d="M190,115 V160" stroke="#333" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="200" y="145" font-size="12">Q̂_cible(s', a') pour tout a'</text>
+  <rect x="60" y="165" width="260" height="55" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="190" y="198" text-anchor="middle">y = r + γ · max<tspan baseline-shift="sub" font-size="10">a'</tspan> Q̂_cible(s', a')</text>
+  <text x="190" y="255" text-anchor="middle" font-size="13" fill="#b91c1c">Même réseau pour choisir et évaluer</text>
+  <text x="190" y="275" text-anchor="middle" font-size="13" fill="#b91c1c">→ biais positif (trop optimiste)</text>
+
+  <!-- DDQN -->
+  <rect x="440" y="60" width="120" height="55" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="500" y="85" text-anchor="middle" font-weight="bold">Réseau en ligne</text>
+  <text x="500" y="104" text-anchor="middle" font-size="12">CHOISIT a*</text>
+  <rect x="600" y="60" width="130" height="55" rx="10" fill="#e5e7eb" stroke="#4b5563" stroke-width="2"/>
+  <text x="665" y="85" text-anchor="middle" font-weight="bold">Réseau cible</text>
+  <text x="665" y="104" text-anchor="middle" font-size="12">ÉVALUE a*</text>
+  <path d="M560,88 H600" stroke="#333" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="580" y="78" text-anchor="middle" font-size="12">a*</text>
+  <path d="M500,115 V140 H570 V165" stroke="#333" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M665,115 V140 H590 V165" stroke="#333" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="420" y="165" width="300" height="55" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="570" y="188" text-anchor="middle">y = r + γ · Q̂_cible( s', a* )</text>
+  <text x="570" y="208" text-anchor="middle" font-size="12">a* = argmax<tspan baseline-shift="sub" font-size="10">a'</tspan> Q̂(s', a' ; θ)</text>
+  <text x="570" y="255" text-anchor="middle" font-size="13" fill="#15803d">Sélection et évaluation séparées</text>
+  <text x="570" y="275" text-anchor="middle" font-size="13" fill="#15803d">→ biais de maximisation réduit</text>
+</svg>

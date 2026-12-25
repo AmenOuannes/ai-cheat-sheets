@@ -75,6 +75,8 @@ Ce chapitre couvre quatre algorithmes : **itération de Q-valeur**, **itération
 - **Monte-Carlo :** une **seule branche** va jusqu'à l'état terminal.
 - **TD (Q-learning) :** un **seul pas** est échantillonné. Le reste est remplacé par l'estimation $\max_{\mathbf{a}'}Q_k$.
 
+![Diagrammes de mise à jour : PD, Monte-Carlo et TD](../assets/rl/02-tabular-algorithms/backup-diagrams-dp-mc-td.svg)
+
 ---
 
 ## 3. Modèle connu et parfait : programmation dynamique exacte

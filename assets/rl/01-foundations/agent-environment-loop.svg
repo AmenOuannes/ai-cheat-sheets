@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Helvetica, Arial, sans-serif" font-size="15">
+  <title>Cycle d'interaction agent-environnement</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="640" height="300" fill="#fff"/>
+  <rect x="40" y="100" width="170" height="100" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="125" y="145" text-anchor="middle" font-weight="bold">Agent</text>
+  <text x="125" y="170" text-anchor="middle" font-size="13">politique π(a | s)</text>
+  <rect x="430" y="100" width="170" height="100" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="515" y="145" text-anchor="middle" font-weight="bold">Environnement</text>
+  <text x="515" y="170" text-anchor="middle" font-size="13">modèle p(s' | s, a)</text>
+  <path d="M125,100 V50 H515 V100" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="320" y="40" text-anchor="middle">action a<tspan baseline-shift="sub" font-size="11">t</tspan></text>
+  <path d="M515,200 V245 H125 V200" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="320" y="236" text-anchor="middle">nouvel état s<tspan baseline-shift="sub" font-size="11">t+1</tspan></text>
+  <path d="M430,165 H210" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="320" y="158" text-anchor="middle">récompense r<tspan baseline-shift="sub" font-size="11">t+1</tspan></text>
+  <text x="320" y="285" text-anchor="middle" font-size="13" fill="#555">Pour t = 0, 1, 2, … jusqu'à l'état terminal</text>
+</svg>

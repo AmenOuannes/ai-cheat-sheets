@@ -208,6 +208,8 @@ Caractéristiques : apprentissage **sur politique** et **en ligne** (il existe a
 - l'**acteur** $\hat\pi_\theta(\mathbf{a}\mid\mathbf{s})$ : prend les **décisions** dans l'environnement;
 - le **critique** $\widehat V^\pi_\phi(\mathbf{s})$ : **évalue** si l'acteur fait du bon travail.
 
+![Schéma de l'acteur-critique avec avantage](../assets/rl/04-policy-gradients/actor-critic.svg)
+
 **Étapes :**
 
 1. Entraîner le critique $\widehat V^\pi_\phi(\mathbf{s}_t)$ par MSE avec la cible d'amorçage (*bootstrap target*) $y_k=r_{t+1}+\widehat V^\pi_\phi(\mathbf{s}_{t+1})$. (On peut aussi utiliser une cible Monte-Carlo : $y_k=\widehat Q_t^{(i)}$.)

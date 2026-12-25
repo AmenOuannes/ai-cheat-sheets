@@ -234,6 +234,8 @@ Pour chaque temps $t=0,1,2,\ldots,T$ :
 3. L'environnement renvoie une **récompense** : $r_{t+1}\in\mathcal{R}$.
 4. Il renvoie aussi le **nouvel état** : $\mathbf{s}_{t+1}\in\mathcal{S}$.
 
+![Cycle d'interaction agent-environnement](../assets/rl/01-foundations/agent-environment-loop.svg)
+
 **Exemple (Pac-Man) :** les récompenses reçues au fil d'une trajectoire sont $r_2=+1$, $r_3=0$, $r_4=+1$, puis $r_T=+100$ à la victoire. La trajectoire se termine alors.
 
 ---
@@ -322,6 +324,8 @@ V^\star(\mathbf{s}_t)=\max_\pi V^\pi(\mathbf{s}_t)
 ```
 
 **Différence avec $V^\pi$ et $Q^\pi$ :** la moyenne pondérée par $\pi$ est remplacée par un **maximum** sur les actions.
+
+![Arbre de mise à jour de Bellman optimal](../assets/rl/01-foundations/bellman-optimality-tree.svg)
 
 ### 3.6 Et ensuite ?
 

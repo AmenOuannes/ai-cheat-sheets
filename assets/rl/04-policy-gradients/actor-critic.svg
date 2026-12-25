@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Schéma de l'acteur-critique avec avantage</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="760" height="360" fill="#fff"/>
+  <rect x="20" y="130" width="150" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="95" y="175" text-anchor="middle" font-weight="bold">Environnement</text>
+  <rect x="270" y="40" width="190" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="365" y="68" text-anchor="middle" font-weight="bold">Acteur</text>
+  <text x="365" y="90" text-anchor="middle" font-size="12">π̂(a | s ; θ)</text>
+  <rect x="270" y="240" width="190" height="70" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="365" y="268" text-anchor="middle" font-weight="bold">Critique</text>
+  <text x="365" y="290" text-anchor="middle" font-size="12">V̂(s ; φ)</text>
+  <rect x="540" y="130" width="200" height="80" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="640" y="160" text-anchor="middle" font-weight="bold">Avantage</text>
+  <text x="640" y="182" text-anchor="middle" font-size="12">Â = r + V̂(s') − V̂(s)</text>
+
+  <g stroke="#333" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M270,58 H95 V130"/>
+    <path d="M170,160 H220 V95 H270"/>
+    <path d="M170,185 H220 V275 H270"/>
+    <path d="M460,275 H640 V210"/>
+    <path d="M640,130 V75 H460"/>
+  </g>
+  <g font-size="12" fill="#444">
+    <text x="105" y="50">action a</text>
+    <text x="176" y="154">s</text>
+    <text x="176" y="203">s, r, s'</text>
+    <text x="470" y="265">V̂(s), V̂(s')</text>
+    <text x="545" y="65">∇ log π(a | s) · Â</text>
+  </g>
+  <text x="365" y="340" text-anchor="middle" font-size="12" fill="#555">Le critique évalue. L'avantage dit à l'acteur si l'action était meilleure que la moyenne.</text>
+</svg>
