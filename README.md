@@ -43,8 +43,7 @@ Notes de cours en **apprentissage automatique** (ML) et en **apprentissage par r
 | 3 | [Approximation de fonction et DQN](rl/03-function-approximation-and-dqn.md) | Q-learning approximatif, DQN, Double DQN |
 | 4 | [Gradient de politique](rl/04-policy-gradients.md) | REINFORCE, *reward-to-go*, Actor-Critic (A2C) |
 | 5 | [Considérations pratiques](rl/05-practical-considerations.md) | Planifier, choisir un algorithme, déboguer |
-
-Les schémas du RL sont des dessins originaux (SVG). Les diapositives d'origine ne sont pas copiées. Elles sont dans le [dépôt d'origine](https://github.com/RedLeader962/GLO-7050-Module-Apprentissage-par-renforcement).
+[dépôt d'origine](https://github.com/RedLeader962/GLO-7050-Module-Apprentissage-par-renforcement).
 
 ## Structure
 
