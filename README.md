@@ -2,8 +2,8 @@
 
 Notes de cours en **apprentissage automatique** (ML) et en **apprentissage par renforcement** (RL). Le texte est en français. Les noms de fichiers sont en anglais.
 
-- **ML** : cours GIF-7005, Université Laval.
-- **RL** : module d'apprentissage par renforcement appliqué du cours GLO-7050, Université Laval. Voir [rl/sources.md](rl/sources.md) pour les crédits.
+- **ML** : GIF-7005, Université Laval.
+- **RL** : GLO-7050, Université Laval. Voir [rl/sources.md](rl/sources.md) pour les crédits.
 
 ## Apprentissage automatique (`ml/`)
 
@@ -29,10 +29,6 @@ Notes de cours en **apprentissage automatique** (ML) et en **apprentissage par r
 5. [Discriminants linéaires](ml/mathematical-proofs/05-linear-discriminants.md)
 6. [Méthodes à noyau](ml/mathematical-proofs/06-kernel-methods.md)
 
-### Évaluations (`ml/assessments/`)
-
-- Quiz : [1](ml/assessments/quiz-1.md), [2](ml/assessments/quiz-2.md), [3](ml/assessments/quiz-3.md)
-- Devoirs : [1](ml/assessments/assignment-1.md), [3](ml/assessments/assignment-3.md)
 
 ## Apprentissage par renforcement (`rl/`)
 
@@ -43,7 +39,8 @@ Notes de cours en **apprentissage automatique** (ML) et en **apprentissage par r
 | 3 | [Approximation de fonction et DQN](rl/03-function-approximation-and-dqn.md) | Q-learning approximatif, DQN, Double DQN |
 | 4 | [Gradient de politique](rl/04-policy-gradients.md) | REINFORCE, *reward-to-go*, Actor-Critic (A2C) |
 | 5 | [Considérations pratiques](rl/05-practical-considerations.md) | Planifier, choisir un algorithme, déboguer |
-[dépôt d'origine](https://github.com/RedLeader962/GLO-7050-Module-Apprentissage-par-renforcement).
+
+[dépôt d'origine](https://github.com/RedLeader962/GLO-7050-Module-Apprentissage-par-renforcement)
 
 ## Structure
 
