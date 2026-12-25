@@ -94,7 +94,7 @@ Un poids plus élevé peut exprimer une plus grande confiance dans un modèle.
 - Si elle est un **score** ou une **probabilité**, on peut calculer une moyenne pondérée.
 - Si elle est seulement un **nom de classe**, on additionne plutôt les poids des modèles qui votent pour chaque classe.
 
-![Modèles parallèles et vote pondéré — diapositive 6](assets/semaine-11/06.png)
+![Modèles parallèles et vote pondéré — diapositive 6](../assets/ml/week-11/06.png)
 
 ### 2.2 Combinaison de modèles bayésiens
 
@@ -179,7 +179,7 @@ W=
 
 Cette représentation est simple. Toutefois, les codes de deux classes ne diffèrent qu’à **deux positions**. Une seule réponse erronée peut donc créer une ambiguïté.
 
-![Matrice « un contre tous » — diapositive 10](assets/semaine-11/10.png)
+![Matrice « un contre tous » — diapositive 10](../assets/ml/week-11/10.png)
 
 ### 3.3 Un contre un
 
@@ -197,7 +197,7 @@ Une entrée $0$ dans la matrice signifie que la classe n’est pas concernée pa
 
 **Coût :** le nombre de comparaisons croît quadratiquement avec $K$.
 
-![Matrice des décisions par paires — diapositive 11](assets/semaine-11/11.png)
+![Matrice des décisions par paires — diapositive 11](../assets/ml/week-11/11.png)
 
 ### 3.4 Codes à correction d’erreurs (CCE)
 
@@ -227,7 +227,7 @@ Le cours indique qu’avec $K$ classes, il existe $2^{K-1}-1$ partitions binaire
 - Allonger les codes augmente le nombre de classifieurs à entraîner.
 - Un score ramené dans $[0,1]$ n’est pas automatiquement une probabilité **calibrée**.
 
-![Exemple de codes avec distance minimale de Hamming — diapositive 12](assets/semaine-11/12.png)
+![Exemple de codes avec distance minimale de Hamming — diapositive 12](../assets/ml/week-11/12.png)
 
 ---
 
@@ -271,7 +271,7 @@ L’arbre est généralement construit de haut en bas avec un critère de sépar
 
 Un arbre seul est souvent **interprétable**, mais il peut avoir une **variance élevée** : de petites différences dans les données peuvent produire un autre arbre.
 
-![Arbre et régions qu’il définit dans l’espace — diapositive 15](assets/semaine-11/15.png)
+![Arbre et régions qu’il définit dans l’espace — diapositive 15](../assets/ml/week-11/15.png)
 
 ### 4.4 Forêt aléatoire
 
@@ -404,7 +404,7 @@ Plus son erreur pondérée est faible, plus son vote compte.
 
 La classe prédite est alors obtenue à partir du **signe** du score. Selon la convention utilisée, certaines présentations d’AdaBoost incluent un facteur $1/2$ dans $\alpha_j$; cela ne change pas le signe du vote final si tous les poids reçoivent le même facteur.
 
-![Poids, erreur et vote final dans l’algorithme AdaBoost — diapositive 21](assets/semaine-11/21.png)
+![Poids, erreur et vote final dans l’algorithme AdaBoost — diapositive 21](../assets/ml/week-11/21.png)
 
 ### 5.5 Comment lire les graphiques du cours
 
@@ -416,9 +416,9 @@ Le graphique de la diapositive 20 distingue trois erreurs :
 
 La diapositive 22 montre plusieurs souches successives : chaque nouvelle souche contribue à une frontière de décision finale plus complexe.
 
-![Évolution illustrative des erreurs avec AdaBoost — diapositive 20](assets/semaine-11/20.png)
+![Évolution illustrative des erreurs avec AdaBoost — diapositive 20](../assets/ml/week-11/20.png)
 
-![Construction progressive de la frontière de décision — diapositive 22](assets/semaine-11/22.png)
+![Construction progressive de la frontière de décision — diapositive 22](../assets/ml/week-11/22.png)
 
 ### 5.6 Marges
 
@@ -473,7 +473,7 @@ C’est le **résidu** :
 
 **Conséquence :** avec l’erreur quadratique, le nouveau modèle cherche à prédire ce qui manque encore à l’ensemble. Le résultat ajouté sert de **correction**.
 
-![Nouveaux modèles entraînés sur les résidus successifs — diapositive 25](assets/semaine-11/25.png)
+![Nouveaux modèles entraînés sur les résidus successifs — diapositive 25](../assets/ml/week-11/25.png)
 
 ### 6.3 Cas d’une perte générale : pseudo-résidus
 
@@ -565,7 +565,7 @@ Un **mélange d’experts** réunit des modèles spécialisés. Une fonction de 
 
 La spécialisation peut réduire le fait que les modèles fassent les mêmes erreurs. Cependant, une fonction de routage très complexe peut aussi surapprendre.
 
-![Experts et fonction de routage — diapositive 31](assets/semaine-11/31.png)
+![Experts et fonction de routage — diapositive 31](../assets/ml/week-11/31.png)
 
 ### 7.2 Classifieurs en cascade
 
@@ -582,7 +582,7 @@ Avec un seuil de confiance $\theta_j$, on accepte la prédiction de l’étage $
 
 **But principal :** éviter d’exécuter le modèle le plus coûteux sur chaque exemple.
 
-![Passage entre les étages d’une cascade — diapositive 33](assets/semaine-11/33.png)
+![Passage entre les étages d’une cascade — diapositive 33](../assets/ml/week-11/33.png)
 
 ### 7.3 Surproduction et sélection
 

@@ -58,7 +58,7 @@ La **malédiction de la dimensionnalité** décrit la croissance rapide de l’e
 
 Réduire la dimension peut aussi diminuer les coûts de mesure, de mémoire et de calcul. Un petit nombre de variables facilite l’explication et la visualisation des résultats.
 
-![Croissance du nombre de positions avec la dimension](assets/semaine-12/8.png)
+![Croissance du nombre de positions avec la dimension](../assets/ml/week-12/8.png)
 
 ## 3. Sélection de caractéristiques
 
@@ -114,7 +114,7 @@ z=W^\top(x-\mu).
 
 **Interprétation :** on centre les données, puis on exprime chaque observation selon de nouveaux axes. Avec $K<D$, on ne conserve qu’une partie de ces axes.
 
-![Centrage et changement d’axes par l’ACP](assets/semaine-12/20.png)
+![Centrage et changement d’axes par l’ACP](../assets/ml/week-12/20.png)
 
 ### Pourquoi les vecteurs propres donnent-ils les composantes ?
 
@@ -144,7 +144,7 @@ Comme la matrice de covariance est symétrique, on peut choisir des vecteurs pro
 W^\top\Sigma W=\mathrm{diag}(\lambda_1,\ldots,\lambda_K).
 ```
 
-![Directions principales et variances associées](assets/semaine-12/28.png)
+![Directions principales et variances associées](../assets/ml/week-12/28.png)
 
 ### Choisir le nombre $K$ de composantes
 
@@ -158,7 +158,7 @@ La proportion de variance conservée est :
 
 Un **tracé en éboulis** montre les valeurs propres triées. Il aide à voir où l’ajout de composantes apporte peu de variance. On peut aussi choisir le plus petit $K$ qui atteint une proportion de variance visée.
 
-![Valeurs propres et variance cumulée sur MNIST](assets/semaine-12/33.png)
+![Valeurs propres et variance cumulée sur MNIST](../assets/ml/week-12/33.png)
 
 ### Reconstruction et limites
 
@@ -176,7 +176,7 @@ Lorsque $K<D$, $WW^\top$ est une **projection**, et non la matrice identité. L�
 
 Plus $K$ augmente, plus la reconstruction peut conserver de détails.
 
-![Reconstruction de chiffres avec différents nombres de composantes](assets/semaine-12/35.png)
+![Reconstruction de chiffres avec différents nombres de composantes](../assets/ml/week-12/35.png)
 
 **Limites de l’ACP :** les valeurs aberrantes influencent fortement la variance; les nouvelles composantes sont souvent difficiles à interpréter; et une direction de grande variance n’est pas nécessairement la plus utile pour prédire une classe.
 
@@ -207,13 +207,13 @@ Le lien avec la distance de Mahalanobis est :
 
 Ainsi, la distance de Mahalanobis au carré dans l’espace d’origine correspond à une distance euclidienne au carré dans l’espace blanchi. **Le blanchiment ne rend pas, à lui seul, les données normales**; si les données d’origine suivent une loi normale multivariée, les données blanchies suivent alors une loi normale de moyenne nulle et de covariance identité.
 
-![L’ACP décorrèle les axes; le blanchiment ajuste aussi leur variance](assets/semaine-12/45.png)
+![L’ACP décorrèle les axes; le blanchiment ajuste aussi leur variance](../assets/ml/week-12/45.png)
 
 ## 6. Apprentissage de variété
 
 Une **variété** est une structure de faible dimension qui peut être courbée dans un espace de plus grande dimension. Dans ce cas, une projection linéaire comme l’ACP ne décrit pas toujours bien la structure des données. Le « roulé suisse » illustre cette idée : on veut retrouver une représentation plane qui respecte sa structure.
 
-![Exemple du roulé suisse et de sa représentation déroulée](assets/semaine-12/47.png)
+![Exemple du roulé suisse et de sa représentation déroulée](../assets/ml/week-12/47.png)
 
 ### Positionnement multidimensionnel (MDS)
 
@@ -231,4 +231,4 @@ Le **t-SNE** cherche surtout à préserver les **voisinages locaux** pour visual
 
 **Attention :** deux groupes séparés sur une image t-SNE ne prouvent pas que leur distance globale d’origine est préservée. La méthode sert d’abord à explorer les voisinages, pas à mesurer fidèlement toutes les distances.
 
-![Comparaison visuelle de projections MDS et t-SNE](assets/semaine-12/52.png)
+![Comparaison visuelle de projections MDS et t-SNE](../assets/ml/week-12/52.png)

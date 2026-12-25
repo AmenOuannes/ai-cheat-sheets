@@ -22,7 +22,7 @@ Forme discrète :
 
 Pour une image, le même principe s’applique dans **deux dimensions**. La valeur de chaque pixel de sortie dépend d’un voisinage de pixels de l’image d’entrée.
 
-![Application d’un noyau sur une image — diapositive 4](assets/semaine-10/04.png)
+![Application d’un noyau sur une image — diapositive 4](../assets/ml/week-10/04.png)
 
 ### 1.2 Lien avec l’estimation de densité
 
@@ -73,7 +73,7 @@ K_{\text{contours}}=
 \end{bmatrix}
 ```
 
-![Effets de plusieurs filtres — diapositive 5](assets/semaine-10/05.png)
+![Effets de plusieurs filtres — diapositive 5](../assets/ml/week-10/05.png)
 
 ### 1.4 Opérateur de Sobel
 
@@ -103,7 +103,7 @@ G=\sqrt{G_x^2+G_y^2}
 
 Une valeur élevée de $G$ indique un changement local marqué, donc une arête probable. Le signe des noyaux dépend de la convention choisie; leur rôle est de mesurer les variations dans deux directions perpendiculaires.
 
-![Image avant et après Sobel — diapositive 6](assets/semaine-10/06.png)
+![Image avant et après Sobel — diapositive 6](../assets/ml/week-10/06.png)
 
 ---
 
@@ -136,7 +136,7 @@ Deux formes de pooling :
 - **Max pooling :** conserve la plus grande valeur d’une fenêtre.
 - **Average pooling :** calcule la moyenne des valeurs d’une fenêtre.
 
-![Enchaînement convolutions, ReLU et pooling — diapositive 8](assets/semaine-10/08.png)
+![Enchaînement convolutions, ReLU et pooling — diapositive 8](../assets/ml/week-10/08.png)
 
 ### 2.3 Hiérarchie des caractéristiques
 
@@ -150,7 +150,7 @@ Deux formes de pooling :
 \text{objets ou catégories}
 ```
 
-![Composition de caractéristiques — diapositive 9](assets/semaine-10/09.png)
+![Composition de caractéristiques — diapositive 9](../assets/ml/week-10/09.png)
 
 ---
 
@@ -164,7 +164,7 @@ LeNet-5 est un CNN classique proposé dans les années 1990, notamment pour la r
 - **Taille :** environ 60 000 paramètres.
 - **Importance :** démontre qu’une succession de convolutions et de réductions spatiales peut servir à reconnaître des motifs visuels.
 
-![Architecture LeNet-5 — diapositive 10](assets/semaine-10/10.png)
+![Architecture LeNet-5 — diapositive 10](../assets/ml/week-10/10.png)
 
 ### 3.2 AlexNet
 
@@ -207,7 +207,7 @@ Ainsi, le signal peut emprunter un chemin direct à travers le bloc.
 
 Le cours mentionne un taux d’erreur **top 5 de 3,57 %** pour la compétition ImageNet 2015.
 
-![Bloc résiduel et connexion directe — diapositive 13](assets/semaine-10/13.png)
+![Bloc résiduel et connexion directe — diapositive 13](../assets/ml/week-10/13.png)
 
 ### 3.5 DenseNet
 
@@ -226,7 +226,7 @@ En pratique, l’architecture comporte des **blocs denses** séparés par des op
 - **ResNet :** ajoute une entrée précédente à une transformation résiduelle.
 - **DenseNet :** donne à chaque couche accès aux caractéristiques de toutes les couches précédentes du bloc.
 
-![Connexions entre couches dans DenseNet — diapositive 15](assets/semaine-10/15.png)
+![Connexions entre couches dans DenseNet — diapositive 15](../assets/ml/week-10/15.png)
 
 ### 3.6 EfficientNet
 
@@ -248,7 +248,7 @@ Le facteur $\phi$ règle l’augmentation globale. Les valeurs de $\alpha$, $\be
 
 Les versions **B0 à B7** offrent différents compromis. Le cours souligne leur intérêt pour les appareils mobiles et le traitement en périphérie (*edge computing*).
 
-![Largeur, profondeur, résolution et ajustement composé — diapositive 18](assets/semaine-10/18.png)
+![Largeur, profondeur, résolution et ajustement composé — diapositive 18](../assets/ml/week-10/18.png)
 
 ### 3.7 U-Net
 
@@ -263,7 +263,7 @@ Des **connexions directes** entre les deux chemins transmettent des détails spa
 
 Le réseau a été proposé pour l’**imagerie biomédicale** et est **pleinement convolutionnel** : il produit une image plutôt qu’une seule classe.
 
-![Architecture en U et connexions entre les deux chemins — diapositive 21](assets/semaine-10/21.png)
+![Architecture en U et connexions entre les deux chemins — diapositive 21](../assets/ml/week-10/21.png)
 
 ### 3.8 Comparaison rapide
 
@@ -307,7 +307,7 @@ Le **transfert de style** cherche à réunir :
 
 Les caractéristiques de convolution servent à comparer le contenu. Une **matrice de Gram** des activations sert à représenter des relations entre caractéristiques liées au style.
 
-![Images de contenu, de style et pertes associées — diapositive 24](assets/semaine-10/24.png)
+![Images de contenu, de style et pertes associées — diapositive 24](../assets/ml/week-10/24.png)
 
 ### 4.3 Réseaux antagonistes génératifs (GAN)
 
@@ -320,7 +320,7 @@ Le générateur essaie d’améliorer ses sorties à partir des réponses du dis
 
 **Exemple du cours :** traduction image à image au moyen de GAN conditionnels.
 
-![Rôle du générateur et du discriminateur — diapositive 26](assets/semaine-10/26.png)
+![Rôle du générateur et du discriminateur — diapositive 26](../assets/ml/week-10/26.png)
 
 **Forces :** les GAN ont joué un rôle important dans la production d’images réalistes, notamment avec StyleGAN.
 
@@ -353,7 +353,7 @@ Schéma conceptuel :
 
 Pour comprendre et entraîner le RNN, on peut le **dérouler dans le temps** : chaque pas apparaît alors comme une copie du même réseau, avec des poids partagés.
 
-![RNN déroulé dans le temps — diapositive 28](assets/semaine-10/28.png)
+![RNN déroulé dans le temps — diapositive 28](../assets/ml/week-10/28.png)
 
 ### 5.2 LSTM
 
@@ -368,7 +368,7 @@ Le cours présente :
 
 Ces mécanismes contrôlent ce qui est conservé, modifié ou transmis. Ils aident à limiter la **disparition du gradient**, problème fréquent dans les RNN classiques.
 
-![Cellule LSTM et mécanismes de contrôle — diapositive 29](assets/semaine-10/29.png)
+![Cellule LSTM et mécanismes de contrôle — diapositive 29](../assets/ml/week-10/29.png)
 
 ### 5.3 Variantes
 
@@ -419,7 +419,7 @@ L’information de position est nécessaire parce que le mécanisme d’attentio
 
 L’architecture comporte aussi des opérations de normalisation et des couches pleinement connectées.
 
-![Architecture encodeur–décodeur du transformeur — diapositive 33](assets/semaine-10/33.png)
+![Architecture encodeur–décodeur du transformeur — diapositive 33](../assets/ml/week-10/33.png)
 
 ### 6.3 Requêtes, clés et valeurs
 
@@ -450,7 +450,7 @@ La formule du cours est :
 
 Chaque **tête d’attention** possède ses propres matrices de poids et peut apprendre des relations différentes.
 
-![Calcul des requêtes, clés, valeurs et poids d’attention — diapositive 35](assets/semaine-10/35.png)
+![Calcul des requêtes, clés, valeurs et poids d’attention — diapositive 35](../assets/ml/week-10/35.png)
 
 ### 6.4 Grands modèles de langue
 
@@ -482,7 +482,7 @@ Les tuiles permettent au modèle de relier des régions **éloignées** de l’i
 
 **Limite importante :** de bonnes performances peuvent exiger beaucoup de données et de calculs.
 
-![Découpage de l’image et architecture ViT — diapositive 40](assets/semaine-10/40.png)
+![Découpage de l’image et architecture ViT — diapositive 40](../assets/ml/week-10/40.png)
 
 ### 6.6 RNN/LSTM ou transformeur ?
 
@@ -512,7 +512,7 @@ x_0\longrightarrow x_1\longrightarrow\cdots\longrightarrow x_T
 - Le bruit est typiquement **gaussien**.
 - Une *cédule de bruit* détermine combien de bruit est ajouté à chaque étape.
 
-![Diffusion avant : de l’image au bruit — diapositive 42](assets/semaine-10/42.png)
+![Diffusion avant : de l’image au bruit — diapositive 42](../assets/ml/week-10/42.png)
 
 **Diffusion arrière :** un réseau apprend à retirer progressivement le bruit :
 
@@ -522,7 +522,7 @@ x_T\longrightarrow x_{T-1}\longrightarrow\cdots\longrightarrow x_0
 
 Une fois ce mécanisme appris, on peut partir d’un **nouvel échantillon de bruit** pour générer une nouvelle image.
 
-![Diffusion arrière : du bruit à l’image — diapositive 43](assets/semaine-10/43.png)
+![Diffusion arrière : du bruit à l’image — diapositive 43](../assets/ml/week-10/43.png)
 
 ### 7.2 Entraînement et conditionnement
 

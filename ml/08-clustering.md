@@ -18,7 +18,7 @@ i^*(x^t)=\arg\min_i \|x^t-m_i\|.
 
 L’indicateur $b_i^t$ vaut 1 si $i=i^*(x^t)$, et 0 autrement. Les prototypes partagent ainsi l’espace en $K$ régions. Avec la distance euclidienne, ces régions forment un **diagramme de Voronoï**.
 
-![Régions de Voronoï autour des prototypes](assets/semaine-13/2.png)
+![Régions de Voronoï autour des prototypes](../assets/ml/week-13/2.png)
 
 ### Compression avec perte
 
@@ -33,7 +33,7 @@ E=\sum_{t=1}^{N}\sum_{i=1}^{K}
 b_i^t\|x^t-m_i\|^2.
 ```
 
-![Encodage par indice et reconstruction à partir du prototype](assets/semaine-13/4.png)
+![Encodage par indice et reconstruction à partir du prototype](../assets/ml/week-13/4.png)
 
 ## 2. K-means
 
@@ -60,7 +60,7 @@ m_i=
 
 Cette formule vient de la minimisation de l’erreur quadratique lorsque les assignations $b_i^t$ sont fixées. Si un groupe devient vide, le dénominateur vaut zéro : l’implémentation doit alors traiter ce cas.
 
-![Alternance entre assignation et déplacement des centres](assets/semaine-13/8.png)
+![Alternance entre assignation et déplacement des centres](../assets/ml/week-13/8.png)
 
 ### Initialisation et arrêt
 
@@ -77,7 +77,7 @@ On peut arrêter l’algorithme après un nombre maximal d’itérations ou lors
 
 **Application :** pour compresser les couleurs d’une image, chaque centre représente une couleur de la palette. Un plus grand $K$ conserve généralement plus de détails, mais réduit le gain de compression.
 
-![Effet du nombre de couleurs retenues sur la reconstruction](assets/semaine-13/13.png)
+![Effet du nombre de couleurs retenues sur la reconstruction](../assets/ml/week-13/13.png)
 
 ## 3. Densité-mélange
 
@@ -184,7 +184,7 @@ S_i=
 
 À l’étape E, la densité normale de chaque composante sert à recalculer les $h_i^t$. Les deux étapes se répètent jusqu’à l’arrêt.
 
-![Ajustement progressif de deux composantes gaussiennes](assets/semaine-13/26.png)
+![Ajustement progressif de deux composantes gaussiennes](../assets/ml/week-13/26.png)
 
 ### Initialisation et choix des covariances
 
@@ -200,7 +200,7 @@ En grande dimension, une covariance complète par groupe demande beaucoup de par
 
 **Lien avec K-means :** avec des poids égaux et des covariances isotropes identiques, le groupe le plus probable est celui dont le centre est le plus proche. K-means utilise ensuite une assignation **dure**, alors que le mélange gaussien conserve les probabilités d’appartenance. C’est en ce sens que le cours relie K-means à EM.
 
-![Exemple de frontières obtenues avec trois groupes gaussiens](assets/semaine-13/29.png)
+![Exemple de frontières obtenues avec trois groupes gaussiens](../assets/ml/week-13/29.png)
 
 ## 6. Clustering hiérarchique
 
@@ -220,7 +220,7 @@ Le clustering hiérarchique organise les observations à plusieurs niveaux de re
 
 Le résultat peut être représenté par un **dendrogramme**. On choisit le nombre de groupes en coupant cet arbre à un niveau donné.
 
-![Observations et dendrogramme correspondant](assets/semaine-13/33.png)
+![Observations et dendrogramme correspondant](../assets/ml/week-13/33.png)
 
 ### Mesurer la distance entre deux groupes
 
